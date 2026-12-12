@@ -37,4 +37,4 @@ function iniciarCrash(){if(rodando)return;let ap=parseInt(document.getElementByI
 function sairCrash(){if(!rodando)return;clearInterval(timer);rodando=false;let ap=parseInt(document.getElementById('apc').value);let ganho=Math.floor(ap*crashV);saldo+=ganho;maior=Math.max(maior,ganho);vitorias++;addHist('🚀 Crash saiu '+crashV.toFixed(2)+'x +'+ganho);document.getElementById('cmsg').innerText='💰 Saiu em '+crashV.toFixed(2)+'x +'+ganho;att()}
 att();setInterval(()=>{let j=document.getElementById('jackpot');if(j){j.innerText=parseInt(j.innerText.replace('.',''))+Math.floor(Math.random()*50);}},3000);
 </script>
-</body></html>
+<div style="text-align:center;padding:20px;color:#888;font-size:12px">BrunoBet é um jogo de demonstração com moedas fictícias.<br>Nenhum prêmio em dinheiro real. Proibido para menores de 18 anos.<br><a href="#" style="color:#00ff88">Termos de Uso</a> | <a href="#" style="color:#00ff88">Jogo Responsável</a></div></body></html>
