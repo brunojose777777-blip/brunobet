@@ -1,0 +1,6 @@
+DISPLAY_NAME=BRUNOBET
+MAIN=index.html
+MEMORY=512
+VERSION=recommended
+SUBDOMAIN=brunobet
+DESCRIPTION=BrunoBet - Jogo ficticio com moedas ficticias
