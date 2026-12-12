@@ -42,6 +42,52 @@ function gerarCarteirinha(){
   document.getElementById('carteirinha').style.display = 'block';
 }
 </script>
+
+<div class="card"><h3>🎮 100 JOGOS - TODOS COM LÓGICA REAL</h3>
+<input id="buscaJogo" placeholder="Buscar jogo... ex: dado, mines, roleta" oninput="filtrarJogos()" style="width:100%;padding:12px;border-radius:10px">
+<p style="font-size:12px;color:#aaa">Saldo: <b id="saldo100">1000</b> BrunoCoin | Jogos: <b>100</b> | Win Rate: <b id="win100">0%</b></p>
+<canvas id="graficoBanca" width="300" height="120" style="width:100%;background:#000;border-radius:12px"></canvas>
+<div id="lista100" class="grid"></div>
+</div>
+<script>
+let saldo100 = 1000; let totalJogadas=0; let totalWins=0; let historico=[1000];
+let tipos = [
+ {n:"Dado Par/Impar", odd:1.9, tipo:"dado"},
+ {n:"Cara ou Coroa", odd:2.0, tipo:"moeda"},
+ {n:"Mines 3x", odd:2.5, tipo:"mines"},
+ {n:"Blackjack 21", odd:2.0, tipo:"bj"},
+ {n:"Roleta 0-9", odd:9.0, tipo:"roleta"},
+ {n:"Crash 2x", odd:2.0, tipo:"crash"},
+ {n:"Slots Frutas", odd:3.0, tipo:"slots"},
+ {n:"Par ou Impar Turbo", odd:1.9, tipo:"dado"},
+ {n:"Dado Alto/Baixo", odd:1.9, tipo:"dado2"},
+ {n:"Coin Flip Dourado", odd:2.0, tipo:"moeda"}
+];
+let lista=[];
+for(let i=1;i<=100;i++){ let base=tipos[i%10]; lista.push({id:i, nome:base.n+" #"+i, odd:base.odd, tipo:base.tipo}); }
+function desenharGrafico(){ let cv=document.getElementById("graficoBanca"); if(!cv) return; let cx=cv.getContext("2d"); cx.clearRect(0,0,300,120); cx.strokeStyle="#00ff88"; cx.lineWidth=2; cx.beginPath(); let max=Math.max(...historico,1000); let min=Math.min(...historico,1000); historico.forEach((v,idx)=>{ let x=idx/(historico.length-1||1)*300; let y=120-((v-min)/(max-min||1)*100+10); if(idx==0) cx.moveTo(x,y); else cx.lineTo(x,y); }); cx.stroke(); }
+function render100(filtro=""){ let div=document.getElementById("lista100"); if(!div) return; div.innerHTML=""; lista.filter(j=>j.nome.toLowerCase().includes(filtro.toLowerCase())).forEach(j=>{ div.innerHTML+='<div class="card" style="padding:10px"><b>'+j.nome+'</b><br><small>Odd '+j.odd.toFixed(2)+'x | 100 BrunoCoin</small><br><button onclick="jogar100('+j.id+')">JOGAR</button><span id="res'+j.id+'"></span></div>'; }); }
+function filtrarJogos(){ render100(document.getElementById("buscaJogo").value); }
+function jogar100(id){ let j=lista.find(x=>x.id===id); let r=Math.random(); let ganhou=false; let detalhe="";
+ if(j.tipo==="dado"){ let d=Math.floor(Math.random()*6)+1; ganhou=d%2===0; detalhe="Dado "+d; }
+ else if(j.tipo==="moeda"){ let c=Math.random()<0.5?"Cara":"Coroa"; ganhou=c==="Cara"; detalhe=c; }
+ else if(j.tipo==="mines"){ let b=Math.floor(Math.random()*3)+1; ganhou=b!==1; detalhe="Bomba em "+b; }
+ else if(j.tipo==="bj"){ let s=Math.floor(Math.random()*11)+1+Math.floor(Math.random()*11)+1; ganhou=s>=18&&s<=21; detalhe="Soma "+s; }
+ else if(j.tipo==="roleta"){ let s=Math.floor(Math.random()*10); ganhou=s===7; detalhe="Saiu "+s; }
+ else if(j.tipo==="crash"){ let mult=(Math.random()*3+0.5).toFixed(2); ganhou=parseFloat(mult)>=2; detalhe="Crash "+mult+"x"; }
+ else if(j.tipo==="slots"){ let s=["🍒","🍋","⭐"]; let a=s[Math.floor(Math.random()*3)]; let b=s[Math.floor(Math.random()*3)]; ganhou=a===b; detalhe=a+" "+b; }
+ else if(j.tipo==="dado2"){ let d=Math.floor(Math.random()*6)+1; ganhou=d>=4; detalhe="Dado "+d; }
+ else { ganhou=r<0.45; detalhe=ganhou?"WIN":"LOSS"; }
+ totalJogadas++; if(ganhou) totalWins++;
+ let lucro = ganhou ? Math.floor(100*(j.odd-1)) : -100;
+ saldo100+=lucro; historico.push(saldo100);
+ document.getElementById("saldo100").innerText=saldo100;
+ document.getElementById("win100").innerText=Math.floor(totalWins/totalJogadas*100)+"%";
+ document.getElementById("res"+id).innerText=" "+detalhe+" | "+(ganhou?"🟢 +"+lucro:"🔴 "+lucro);
+ desenharGrafico();
+}
+render100(); desenharGrafico();
+</script>
 <div class="grid"><div class="card"><h3>🎲 DADO</h3><p id="dadoRes">🎲 ?</p><button onclick="jogarDado('par')">PAR - 1.90x</button><button onclick="jogarDado('impar')">IMPAR - 1.90x</button></div><div class="card"><h3>🪙 CARA OU COROA</h3><p id="moedaRes">🪙 ?</p><button onclick="jogarMoeda()">JOGAR - 2.00x</button></div><div class="card"><h3>💣 MINES</h3><p id="minesRes">💣 Escolha 1-3</p><button onclick="jogarMines(1)">1</button><button onclick="jogarMines(2)">2</button><button onclick="jogarMines(3)">3</button></div><div class="card"><h3>🃏 BLACKJACK</h3><p id="bjRes">🃏 ?</p><button onclick="jogarBJ()">COMPRAR - 2.00x</button></div><script>function addSaldo(v){let s=document.getElementById("saldo");if(s){let a=parseFloat(s.innerText.replace(/[^0-9.-]/g,""))||1000;s.innerText="Saldo: "+(a+v);}} function jogarDado(e){let d=Math.floor(Math.random()*6)+1;let r=d%2==0?"par":"impar";let g=r==e;document.getElementById("dadoRes").innerText="🎲 "+d+" - "+(g?"GREEN +90":"RED -100");addSaldo(g?90:-100);} function jogarMoeda(){let g=Math.random()<0.5;document.getElementById("moedaRes").innerText="🪙 "+(g?"Cara GREEN +100":"Coroa RED -100");addSaldo(g?100:-100);} function jogarMines(n){let b=Math.floor(Math.random()*3)+1;let g=n!==b;document.getElementById("minesRes").innerText="💣 Bomba "+b+" - "+(g?"GREEN +150":"RED -100");addSaldo(g?150:-100);} function jogarBJ(){let s=Math.floor(Math.random()*11)+1+Math.floor(Math.random()*11)+1;let g=s>=18&&s<=21;document.getElementById("bjRes").innerText="🃏 Soma "+s+" - "+(g?"GREEN +100":"RED -100");addSaldo(g?100:-100);}</script><div class="card"><h3>🎰 Fortune</h3><p>Até 999x</p><button class="btn" onclick="show('slots')">JOGAR</button></div><div class="card"><h3>🚀 Crash</h3><p>Com gráfico</p><button class="btn" onclick="show('crash')">JOGAR</button></div></div>
 <div class="card"><h3>📈 HISTÓRICO AO VIVO</h3><div class="hist" id="hist">Nenhuma jogada ainda...</div></div>
 </div>
