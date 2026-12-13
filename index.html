@@ -12,7 +12,7 @@ input{padding:12px;border-radius:10px;border:1px solid #333;background:#111;colo
 </head>
 <body>
 <div class="top"><div class="logo">BRUNOBET</div><div class="saldo">🪙 <b id="saldo">1000</b> <span style="color:#aaa;font-size:11px" id="lucro">Lucro: 0</span></div></div>
-<div style="margin:14px;background:linear-gradient(90deg,#ffd700,#ff8800);color:#000;padding:14px;border-radius:14px;text-align:center;font-weight:900">🏆 JACKPOT ACUMULADO: <span id="jackpot">999.999</span> BrunoCoin<br><small>Alguém pode ganhar a qualquer momento!</small></div><div class="banner">🎁 BÔNUS +1000 BrunoCoin fictícias<br><small>Lógica justa: RTP 96% • Gráfico ao vivo • Histórico real</small><br><button onclick="saldo+=1000;totalGanho+=1000;att()" style="margin-top:10px;padding:10px 16px;border:none;border-radius:20px;font-weight:900">PEGAR BÔNUS</button></div>
+<div style="margin:14px;background:linear-gradient(90deg,#ffd700,#ff8800);color:#000;padding:14px;border-radius:14px;text-align:center;font-weight:900">🏆 JACKPOT ACUMULADO: <span id="jackpot">999.999</span> BTC<br><small>Alguém pode ganhar a qualquer momento!</small></div><div class="banner">🎁 BÔNUS +1000 BTC fictícias<br><small>Lógica justa: RTP 96% • Gráfico ao vivo • Histórico real</small><br><button onclick="saldo+=1000;totalGanho+=1000;att()" style="margin-top:10px;padding:10px 16px;border:none;border-radius:20px;font-weight:900">PEGAR BÔNUS</button></div>
 
 <div style="display:flex;gap:8px;overflow-x:auto;padding:0 14px"><button class="btn" onclick="show('inicio')">🏠 Início</button><button class="btn" onclick="show('slots')">🎰 Slots</button><button class="btn" onclick="show('crash')">🚀 Crash + Gráfico</button><button class="btn" onclick="show('roleta')">🎡 Roleta</button><button class="btn" onclick="show('mines')">💣 Mines</button><button class="btn" onclick="show('adm')">🔐 ADM</button></div>
 
@@ -26,7 +26,7 @@ input{padding:12px;border-radius:10px;border:1px solid #333;background:#111;colo
 <div style="font-size:11px;color:#00ff88;font-weight:900">BRUNOBET • CARTEIRA DO JOGADOR • JOGO FICTÍCIO</div>
 <div id="cardNick" style="font-size:22px;font-weight:900;margin-top:8px">SEU NICK</div>
 <div style="font-size:12px;color:#aaa;margin-top:6px">ID DO JOGADOR: <b id="cardId" style="color:#fff">BRUNO-0000</b></div>
-<div style="font-size:12px;color:#aaa">TIPO: <b style="color:#fff">BRUNOCOIN - SALDO DO JOGO</b></div>
+<div style="font-size:12px;color:#aaa">TIPO: <b style="color:#fff">BTC - SALDO DO JOGO</b></div>
 <div style="font-size:12px;color:#aaa">ENTROU EM: <b id="cardData" style="color:#fff">--/--/----</b></div>
 <div style="font-size:11px;color:#00ff88;margin-top:10px">Cartão virtual do jogo - sem valor real - sem CPF - sem dados bancários</div>
 </div></div>
@@ -45,7 +45,7 @@ function gerarCarteirinha(){
 
 <div class="card"><h3>🎮 100 JOGOS - TODOS COM LÓGICA REAL</h3>
 <input id="buscaJogo" placeholder="Buscar jogo... ex: dado, mines, roleta" oninput="filtrarJogos()" style="width:100%;padding:12px;border-radius:10px">
-<p style="font-size:12px;color:#aaa">Saldo: <b id="saldo100">1000</b> BrunoCoin | Jogos: <b>100</b> | Win Rate: <b id="win100">0%</b></p>
+<p style="font-size:12px;color:#aaa">Saldo: <b id="saldo100">1000</b> BTC | Jogos: <b>100</b> | Win Rate: <b id="win100">0%</b></p>
 <canvas id="graficoBanca" width="300" height="120" style="width:100%;background:#000;border-radius:12px"></canvas>
 <div id="lista100" class="grid"></div>
 </div>
@@ -66,7 +66,7 @@ let tipos = [
 let lista=[];
 for(let i=1;i<=100;i++){ let base=tipos[i%10]; lista.push({id:i, nome:base.n+" #"+i, odd:base.odd, tipo:base.tipo}); }
 function desenharGrafico(){ let cv=document.getElementById("graficoBanca"); if(!cv) return; let cx=cv.getContext("2d"); cx.clearRect(0,0,300,120); cx.strokeStyle="#00ff88"; cx.lineWidth=2; cx.beginPath(); let max=Math.max(...historico,1000); let min=Math.min(...historico,1000); historico.forEach((v,idx)=>{ let x=idx/(historico.length-1||1)*300; let y=120-((v-min)/(max-min||1)*100+10); if(idx==0) cx.moveTo(x,y); else cx.lineTo(x,y); }); cx.stroke(); }
-function render100(filtro=""){ let div=document.getElementById("lista100"); if(!div) return; div.innerHTML=""; lista.filter(j=>j.nome.toLowerCase().includes(filtro.toLowerCase())).forEach(j=>{ div.innerHTML+='<div class="card" style="padding:10px"><b>'+j.nome+'</b><br><small>Odd '+j.odd.toFixed(2)+'x | 100 BrunoCoin</small><br><button onclick="jogar100('+j.id+')">JOGAR</button><span id="res'+j.id+'"></span></div>'; }); }
+function render100(filtro=""){ let div=document.getElementById("lista100"); if(!div) return; div.innerHTML=""; lista.filter(j=>j.nome.toLowerCase().includes(filtro.toLowerCase())).forEach(j=>{ div.innerHTML+='<div class="card" style="padding:10px"><b>'+j.nome+'</b><br><small>Odd '+j.odd.toFixed(2)+'x | 100 BTC</small><br><button onclick="jogar100('+j.id+')">JOGAR</button><span id="res'+j.id+'"></span></div>'; }); }
 function filtrarJogos(){ render100(document.getElementById("buscaJogo").value); }
 function jogar100(id){ let j=lista.find(x=>x.id===id); let r=Math.random(); let ganhou=false; let detalhe="";
  if(j.tipo==="dado"){ let d=Math.floor(Math.random()*6)+1; ganhou=d%2===0; detalhe="Dado "+d; }
@@ -233,7 +233,7 @@ function jogarTudo(){
 </script>
 
 <div class="card"><h3>🎡 ROLETA PROFISSIONAL</h3>
-<p>Saldo: <b id="saldoRoleta">1000</b> BrunoCoin</p>
+<p>Saldo: <b id="saldoRoleta">1000</b> BTC</p>
 <canvas id="roda" width="300" height="300" style="width:100%;max-width:300px;background:#111;border-radius:50%"></canvas>
 <p><b id="numRoleta" style="font-size:28px">🎡 GIRE!</b></p>
 <p>Quanto apostar?</p>
@@ -435,6 +435,52 @@ setInterval(()=>{
  renderCrypto();
 },3000);
 renderCrypto();
+</script>
+
+<div class="card"><h3>₿ BRUNOBET 100% BITCOIN</h3>
+<p style="font-size:12px;color:#aaa">1 BTC = 100.000.000 sats | Jogo fictício - BTC fictício</p>
+<p>💰 Sua Carteira BTC: <b id="saldoBTC" style="font-size:22px;color:#f7931a">0.10000000 BTC</b></p>
+<p>= <b id="saldoSats">10.000.000</b> sats | Preço BTC: $<b id="precoBTC">65.000</b></p>
+<canvas id="grafBTC" width="300" height="80" style="width:100%;background:#000;border-radius:12px"></canvas>
+<p>Quanto apostar?</p>
+<div style="display:flex;gap:6px">
+<button onclick="setBTC(1000)">1.000 sats</button>
+<button onclick="setBTC(10000)">10.000 sats</button>
+<button onclick="setBTC(50000)">50.000 sats</button>
+<button onclick="setBTC(100000)">100.000 sats</button>
+</div>
+<input id="valorBTC" type="number" value="10000" placeholder="Valor em sats">
+<p>Aposta atual: <b id="apostaAtual">10.000 sats</b></p>
+<button onclick="apostarBTC()" style="background:#f7931a;font-size:16px">₿ APOSTAR EM BTC</button>
+<p id="resBTC"></p>
+<p>Histórico BTC: <span id="histBTC"></span></p>
+</div>
+<script>
+let saldoSats = 10000000;
+let precoBTCv = 65000;
+let histBTCv = [10000000];
+function setBTC(v){ document.getElementById("valorBTC").value=v; document.getElementById("apostaAtual").innerText=v.toLocaleString("pt-BR")+" sats"; }
+function atualizarBTC(){
+  document.getElementById("saldoBTC").innerText=(saldoSats/100000000).toFixed(8)+" BTC";
+  document.getElementById("saldoSats").innerText=saldoSats.toLocaleString("pt-BR");
+  document.getElementById("precoBTC").innerText=precoBTCv.toLocaleString("pt-BR");
+  let cv=document.getElementById("grafBTC"); if(!cv) return; let cx=cv.getContext("2d"); cx.clearRect(0,0,300,80); cx.strokeStyle="#f7931a"; cx.lineWidth=2; cx.beginPath();
+  let max=Math.max(...histBTCv); let min=Math.min(...histBTCv);
+  histBTCv.forEach((v,i)=>{ let x=i/(histBTCv.length-1||1)*300; let y=80-((v-min)/(max-min||1)*60+10); if(i==0) cx.moveTo(x,y); else cx.lineTo(x,y); }); cx.stroke();
+}
+function apostarBTC(){
+  let v=parseInt(document.getElementById("valorBTC").value)||10000;
+  if(v>saldoSats){ alert("Sem sats! Você tem "+saldoSats.toLocaleString("pt-BR")+" sats"); return; }
+  let ganhou=Math.random()<0.48;
+  if(ganhou){ let ganho=Math.floor(v*1.9); saldoSats+=ganho-v; document.getElementById("resBTC").innerText="🟢 GREEN +"+(ganho-v).toLocaleString("pt-BR")+" sats"; try{ if(navigator.vibrate) navigator.vibrate([100,50,100]); }catch(e){} }
+  else { saldoSats-=v; document.getElementById("resBTC").innerText="🔴 RED -"+v.toLocaleString("pt-BR")+" sats"; try{ if(navigator.vibrate) navigator.vibrate(300); }catch(e){} }
+  histBTCv.push(saldoSats); if(histBTCv.length>30) histBTCv.shift();
+  let h=document.getElementById("histBTC"); h.innerText = (ganhou?"🟢":"🔴")+" "+h.innerText;
+  atualizarBTC();
+}
+document.getElementById("valorBTC").addEventListener("input",e=>{ document.getElementById("apostaAtual").innerText=parseInt(e.target.value||0).toLocaleString("pt-BR")+" sats"; });
+setInterval(()=>{ precoBTCv=precoBTCv*(1+(Math.random()-0.48)*0.02); atualizarBTC(); },3000);
+atualizarBTC();
 </script>
 <div class="grid"><div class="card"><h3>🎲 DADO</h3><p id="dadoRes">🎲 ?</p><button onclick="jogarDado('par')">PAR - 1.90x</button><button onclick="jogarDado('impar')">IMPAR - 1.90x</button></div><div class="card"><h3>🪙 CARA OU COROA</h3><p id="moedaRes">🪙 ?</p><button onclick="jogarMoeda()">JOGAR - 2.00x</button></div><div class="card"><h3>💣 MINES</h3><p id="minesRes">💣 Escolha 1-3</p><button onclick="jogarMines(1)">1</button><button onclick="jogarMines(2)">2</button><button onclick="jogarMines(3)">3</button></div><div class="card"><h3>🃏 BLACKJACK</h3><p id="bjRes">🃏 ?</p><button onclick="jogarBJ()">COMPRAR - 2.00x</button></div><script>function addSaldo(v){let s=document.getElementById("saldo");if(s){let a=parseFloat(s.innerText.replace(/[^0-9.-]/g,""))||1000;s.innerText="Saldo: "+(a+v);}} function jogarDado(e){let d=Math.floor(Math.random()*6)+1;let r=d%2==0?"par":"impar";let g=r==e;document.getElementById("dadoRes").innerText="🎲 "+d+" - "+(g?"GREEN +90":"RED -100");addSaldo(g?90:-100);} function jogarMoeda(){let g=Math.random()<0.5;document.getElementById("moedaRes").innerText="🪙 "+(g?"Cara GREEN +100":"Coroa RED -100");addSaldo(g?100:-100);} function jogarMines(n){let b=Math.floor(Math.random()*3)+1;let g=n!==b;document.getElementById("minesRes").innerText="💣 Bomba "+b+" - "+(g?"GREEN +150":"RED -100");addSaldo(g?150:-100);} function jogarBJ(){let s=Math.floor(Math.random()*11)+1+Math.floor(Math.random()*11)+1;let g=s>=18&&s<=21;document.getElementById("bjRes").innerText="🃏 Soma "+s+" - "+(g?"GREEN +100":"RED -100");addSaldo(g?100:-100);}</script><div class="card"><h3>🎰 Fortune</h3><p>Até 999x</p><button class="btn" onclick="show('slots')">JOGAR</button></div><div class="card"><h3>🚀 Crash</h3><p>Com gráfico</p><button class="btn" onclick="show('crash')">JOGAR</button></div></div>
 <div class="card"><h3>📈 HISTÓRICO AO VIVO</h3><div class="hist" id="hist">Nenhuma jogada ainda...</div></div>
